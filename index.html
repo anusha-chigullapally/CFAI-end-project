@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorting Algorithm Analysis Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <span class="logo-bracket">{</span>
+      <span class="logo-text">SAAS</span>
+      <span class="logo-bracket">}</span>
+    </div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loader-bar"></div></div>
+    <p class="loader-label" id="loader-label">Initialising engine…</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="nav-bracket">{</span>SAAS<span class="nav-bracket">}</span>
+  </div>
+  <div class="nav-links">
+    <a href="#section-dashboard"  class="nav-link">Dashboard</a>
+    <a href="#section-viz"        class="nav-link">Visualise</a>
+    <a href="#section-bench"      class="nav-link">Benchmark</a>
+    <a href="#section-edu"        class="nav-link">Learn</a>
+  </div>
+  <div class="nav-actions">
+    <button class="icon-btn" id="btn-sound"      title="Toggle Sound (S)"     >🔊</button>
+    <button class="icon-btn" id="btn-theme"      title="Toggle Theme (T)"     >🌙</button>
+    <button class="icon-btn" id="btn-fullscreen" title="Fullscreen (F)"       >⛶</button>
+    <button class="icon-btn" id="btn-shortcuts"  title="Keyboard Shortcuts (?)" >⌨</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ SECTION 1 — LANDING -->
+<section class="section" id="section-landing">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sorting Algorithm Analysis Studio</div>
+    <h1 class="hero-title">
+      Compare, Visualise &amp;<br/>
+      <span class="gradient-text">Master Sorting</span>
+    </h1>
+    <p class="hero-sub">
+      Put any two sorting algorithms head-to-head with live visualisations,
+      real-time performance metrics, and AI-context explanations.
+      Go from intuition to expertise in minutes.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">9 Algorithms</span>
+      <span class="tag">Live Visualisation</span>
+      <span class="tag">Benchmark Suite</span>
+      <span class="tag">Export Reports</span>
+    </div>
+    <button class="btn-primary glow-btn" id="btn-start">
+      Start Comparing <span class="btn-arrow">→</span>
+    </button>
+  </div>
+  <div class="hero-scroll-hint">scroll to explore</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 2 — DASHBOARD STATS -->
+<section class="section" id="section-dashboard">
+  <div class="section-header">
+    <span class="section-eyebrow">Live Analytics</span>
+    <h2 class="section-title">Performance Dashboard</h2>
+  </div>
+  <div class="stats-grid" id="stats-grid">
+    <div class="stat-card glass" data-stat="dataset">
+      <div class="stat-icon">📊</div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-size">—</div>
+        <div class="stat-label">Dataset Size</div>
+      </div>
+      <div class="stat-badge" id="badge-size">idle</div>
+    </div>
+    <div class="stat-card glass" data-stat="comparisons">
+      <div class="stat-icon">🔁</div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-comps">—</div>
+        <div class="stat-label">Total Comparisons</div>
+      </div>
+    </div>
+    <div class="stat-card glass" data-stat="swaps">
+      <div class="stat-icon">↔️</div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-swaps">—</div>
+        <div class="stat-label">Total Swaps</div>
+      </div>
+    </div>
+    <div class="stat-card glass" data-stat="time">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-time">—</div>
+        <div class="stat-label">Execution Time</div>
+      </div>
+    </div>
+    <div class="stat-card glass" data-stat="memory">
+      <div class="stat-icon">💾</div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-mem">—</div>
+        <div class="stat-label">Memory Usage</div>
+      </div>
+    </div>
+    <div class="stat-card glass" data-stat="complexity">
+      <div class="stat-icon">📐</div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-complex">—</div>
+        <div class="stat-label">Avg Complexity</div>
+      </div>
+    </div>
+    <div class="stat-card glass" data-stat="status" style="grid-column: span 2;">
+      <div class="stat-icon">🔄</div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-status">Waiting for input</div>
+        <div class="stat-label">Current Status</div>
+      </div>
+      <div class="progress-mini" id="global-progress-bar"><div class="progress-fill" id="global-progress-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 3 — ALGORITHM SELECTOR -->
+<section class="section" id="section-selector">
+  <div class="section-header">
+    <span class="section-eyebrow">Choose Your Contenders</span>
+    <h2 class="section-title">Algorithm Selector</h2>
+  </div>
+  <div class="selector-grid">
+    <!-- LEFT -->
+    <div class="algo-card glass" id="algo-card-a">
+      <div class="algo-card-label">Algorithm A</div>
+      <select class="algo-select" id="select-a">
+        <option value="">— Select Algorithm —</option>
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="merge">Merge Sort</option>
+        <option value="quick">Quick Sort</option>
+        <option value="heap">Heap Sort</option>
+        <option value="counting">Counting Sort</option>
+        <option value="radix">Radix Sort</option>
+        <option value="bucket">Bucket Sort</option>
+      </select>
+      <div class="algo-complexity-table" id="complexity-a">
+        <div class="complexity-row"><span>Best Case</span><span id="ca-best">—</span></div>
+        <div class="complexity-row"><span>Average Case</span><span id="ca-avg">—</span></div>
+        <div class="complexity-row"><span>Worst Case</span><span id="ca-worst">—</span></div>
+        <div class="complexity-row"><span>Space</span><span id="ca-space">—</span></div>
+        <div class="complexity-row stable-row"><span>Stable</span><span id="ca-stable">—</span></div>
+      </div>
+    </div>
+    <!-- VS badge -->
+    <div class="vs-badge">VS</div>
+    <!-- RIGHT -->
+    <div class="algo-card glass" id="algo-card-b">
+      <div class="algo-card-label">Algorithm B</div>
+      <select class="algo-select" id="select-b">
+        <option value="">— Select Algorithm —</option>
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="merge">Merge Sort</option>
+        <option value="quick">Quick Sort</option>
+        <option value="heap">Heap Sort</option>
+        <option value="counting">Counting Sort</option>
+        <option value="radix">Radix Sort</option>
+        <option value="bucket">Bucket Sort</option>
+      </select>
+      <div class="algo-complexity-table" id="complexity-b">
+        <div class="complexity-row"><span>Best Case</span><span id="cb-best">—</span></div>
+        <div class="complexity-row"><span>Average Case</span><span id="cb-avg">—</span></div>
+        <div class="complexity-row"><span>Worst Case</span><span id="cb-worst">—</span></div>
+        <div class="complexity-row"><span>Space</span><span id="cb-space">—</span></div>
+        <div class="complexity-row stable-row"><span>Stable</span><span id="cb-stable">—</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="selector-note" id="selector-warning"></p>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 4 — DATASET MODULE -->
+<section class="section" id="section-dataset">
+  <div class="section-header">
+    <span class="section-eyebrow">Fuel the Engine</span>
+    <h2 class="section-title">Dataset Generator</h2>
+  </div>
+  <div class="dataset-controls glass">
+    <div class="dataset-type-row">
+      <button class="ds-type-btn active" data-type="random">Random</button>
+      <button class="ds-type-btn" data-type="nearly">Nearly Sorted</button>
+      <button class="ds-type-btn" data-type="reverse">Reverse Sorted</button>
+      <button class="ds-type-btn" data-type="few">Few Uniques</button>
+      <button class="ds-type-btn" data-type="custom">Custom</button>
+    </div>
+    <div class="dataset-size-row">
+  <label class="ctrl-label">Size</label>
+  <div class="size-pills" id="size-pills">
+    <button class="size-pill" data-size="10">10</button>
+    <button class="size-pill active" data-size="50">50</button>
+    <button class="size-pill" data-size="100">100</button>
+    <button class="size-pill" data-size="250">250</button>
+    <button class="size-pill" data-size="500">500</button>
+    <button class="size-pill" data-size="1000">1000</button>
+  </div>
+  <span class="ctrl-label" style="margin:0 0.25rem;">or</span>
+  <input type="number" id="custom-size-input" class="custom-input"
+    placeholder="e.g. 7" min="2" max="1000" style="width:90px; flex:none;" />
+</div>
+
+<!-- Manual values row — shown after size is confirmed -->
+<div id="manual-input-row" style="display:none;">
+  <label class="ctrl-label" style="margin-bottom:0.6rem; display:block;">
+    Enter values for your array
+    <span id="manual-input-hint" style="color:var(--text-muted); font-weight:400; margin-left:0.5rem;"></span>
+  </label>
+  <div id="manual-boxes" class="manual-boxes"></div>
+  <button class="btn-secondary" id="btn-confirm-manual" style="margin-top:1rem;">
+    ✓ Use These Values
+  </button>
+</div>
+
+<div class="dataset-custom-row" id="custom-input-row" style="display:none;">
+  <input type="text" id="custom-dataset-input" class="custom-input"
+    placeholder="Or type comma-separated: e.g. 5, 3, 8, 1, 9" />
+  <button class="btn-secondary" id="btn-parse-custom">Parse</button>
+</div>
+    <div class="dataset-custom-row" id="custom-input-row" style="display:none;">
+      <input type="text" id="custom-dataset-input" class="custom-input" placeholder="Enter comma-separated numbers, e.g. 5,3,8,1,9" />
+      <button class="btn-secondary" id="btn-parse-custom">Parse</button>
+    </div>
+    <button class="btn-primary" id="btn-generate">Generate Dataset</button>
+  </div>
+  <div class="array-preview glass" id="array-preview">
+    <div class="array-preview-label">Generated Array Preview</div>
+    <div class="array-bars" id="array-bars"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 5 — VISUALISATION ENGINE -->
+<section class="section" id="section-viz">
+  <div class="section-header">
+    <span class="section-eyebrow">Watch it Happen</span>
+    <h2 class="section-title">Visualisation Engine</h2>
+  </div>
+  <!-- Controls bar -->
+  <div class="viz-controls glass">
+    <div class="ctrl-group">
+      <button class="btn-ctrl" id="btn-play"  title="Start/Pause (Space)">▶ Start</button>
+      <button class="btn-ctrl" id="btn-pause" title="Pause (Space)" disabled>⏸ Pause</button>
+      <button class="btn-ctrl" id="btn-step"  title="Step Forward (→)" disabled>⏭ Step</button>
+      <button class="btn-ctrl" id="btn-reset" title="Reset (R)">↺ Reset</button>
+    </div>
+    <div class="ctrl-group">
+      <label class="ctrl-label">Speed</label>
+      <div class="speed-pills" id="speed-pills">
+        <button class="speed-pill" data-speed="0.25">0.25×</button>
+        <button class="speed-pill" data-speed="0.5">0.5×</button>
+        <button class="speed-pill active" data-speed="1">1×</button>
+        <button class="speed-pill" data-speed="2">2×</button>
+        <button class="speed-pill" data-speed="5">5×</button>
+      </div>
+    </div>
+    <button class="btn-secondary" id="btn-new-dataset">⟳ New Dataset</button>
+  </div>
+  <!-- Side-by-side visualisers -->
+  <div class="viz-split">
+    <div class="viz-panel glass" id="viz-panel-a">
+      <div class="viz-panel-header">
+        <span class="viz-algo-name" id="viz-name-a">Algorithm A</span>
+        <div class="viz-live-stats">
+          <span>Comps: <b id="live-comps-a">0</b></span>
+          <span>Swaps: <b id="live-swaps-a">0</b></span>
+          <span>Time: <b id="live-time-a">0ms</b></span>
+        </div>
+      </div>
+      <canvas class="viz-canvas" id="canvas-a"></canvas>
+      <div class="viz-progress-row">
+        <div class="viz-progress-bar"><div class="viz-progress-fill" id="prog-a"></div></div>
+        <span class="viz-pct" id="pct-a">0%</span>
+      </div>
+    </div>
+    <div class="viz-panel glass" id="viz-panel-b">
+      <div class="viz-panel-header">
+        <span class="viz-algo-name" id="viz-name-b">Algorithm B</span>
+        <div class="viz-live-stats">
+          <span>Comps: <b id="live-comps-b">0</b></span>
+          <span>Swaps: <b id="live-swaps-b">0</b></span>
+          <span>Time: <b id="live-time-b">0ms</b></span>
+        </div>
+      </div>
+      <canvas class="viz-canvas" id="canvas-b"></canvas>
+      <div class="viz-progress-row">
+        <div class="viz-progress-bar"><div class="viz-progress-fill" id="prog-b"></div></div>
+        <span class="viz-pct" id="pct-b">0%</span>
+      </div>
+    </div>
+  </div>
+  <!-- Colour legend -->
+  <div class="viz-legend glass">
+    <span class="legend-item"><span class="legend-dot comparing"></span>Comparing</span>
+    <span class="legend-item"><span class="legend-dot swapping"></span>Swapping</span>
+    <span class="legend-item"><span class="legend-dot sorted"></span>Sorted</span>
+    <span class="legend-item"><span class="legend-dot pivot"></span>Pivot</span>
+    <span class="legend-item"><span class="legend-dot default"></span>Default</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 6 — REAL-TIME PERFORMANCE -->
+<section class="section" id="section-perf">
+  <div class="section-header">
+    <span class="section-eyebrow">Live Metrics</span>
+    <h2 class="section-title">Real-Time Performance</h2>
+  </div>
+  <div class="perf-grid">
+    <div class="perf-card glass">
+      <div class="perf-card-title">Comparisons Over Time</div>
+      <canvas id="chart-comparisons" height="180"></canvas>
+    </div>
+    <div class="perf-card glass">
+      <div class="perf-card-title">Swaps Over Time</div>
+      <canvas id="chart-swaps" height="180"></canvas>
+    </div>
+    <div class="perf-card glass" style="grid-column: span 2;">
+      <div class="perf-card-title">Execution Time Comparison</div>
+      <canvas id="chart-time" height="160"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 7 — COMPLEXITY EXPLORER -->
+<section class="section" id="section-explorer">
+  <div class="section-header">
+    <span class="section-eyebrow">Deep Dive</span>
+    <h2 class="section-title">Complexity Explorer</h2>
+  </div>
+  <div class="explorer-tabs glass">
+    <button class="exp-tab active" data-side="a">Algorithm A</button>
+    <button class="exp-tab"        data-side="b">Algorithm B</button>
+  </div>
+  <div class="explorer-content glass" id="explorer-content">
+    <p class="explorer-placeholder">Select both algorithms to explore their properties.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 8 — RESULTS -->
+<section class="section" id="section-results" style="display:none;">
+  <div class="section-header">
+    <span class="section-eyebrow">Post-Race Analysis</span>
+    <h2 class="section-title">Results</h2>
+  </div>
+  <div class="results-winner glass" id="results-winner"></div>
+  <div class="results-comparison-grid" id="results-grid"></div>
+  <div class="results-report glass" id="results-report"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 9 — BENCHMARKING -->
+<section class="section" id="section-bench">
+  <div class="section-header">
+    <span class="section-eyebrow">Stress Test</span>
+    <h2 class="section-title">Benchmarking Suite</h2>
+  </div>
+  <div class="bench-controls glass">
+    <p class="bench-note">Runs both selected algorithms instantly (no animation) across all dataset sizes and plots the results.</p>
+    <button class="btn-primary glow-btn" id="btn-run-bench">Run Full Benchmark</button>
+    <div class="bench-progress-wrap" id="bench-progress-wrap" style="display:none;">
+      <div class="bench-progress-bar"><div class="bench-progress-fill" id="bench-progress-fill"></div></div>
+      <span id="bench-progress-label">0%</span>
+    </div>
+  </div>
+  <div class="bench-charts-grid" id="bench-charts-grid">
+    <div class="bench-chart-card glass">
+      <div class="bench-chart-title">Execution Time vs Dataset Size</div>
+      <canvas id="bench-chart-time"  height="220"></canvas>
+    </div>
+    <div class="bench-chart-card glass">
+      <div class="bench-chart-title">Comparisons vs Dataset Size</div>
+      <canvas id="bench-chart-comps" height="220"></canvas>
+    </div>
+    <div class="bench-chart-card glass">
+      <div class="bench-chart-title">Swaps vs Dataset Size</div>
+      <canvas id="bench-chart-swaps" height="220"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 10 — EDUCATIONAL -->
+<section class="section" id="section-edu">
+  <div class="section-header">
+    <span class="section-eyebrow">Theory &amp; Context</span>
+    <h2 class="section-title">Why Sorting Matters</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card glass">
+      <div class="edu-icon">🔢</div>
+      <h3>What is Sorting?</h3>
+      <p>Sorting is the process of arranging elements of a list in a specified order — typically ascending or descending. It is one of the most studied problems in computer science, with solutions that span O(n²) simple passes to O(n log n) divide-and-conquer strategies.</p>
+    </div>
+    <div class="edu-card glass">
+      <div class="edu-icon">⚡</div>
+      <h3>Why Sorting Matters</h3>
+      <p>Sorted data unlocks binary search (O(log n) vs O(n)), enables efficient merging of datasets, accelerates database joins, and underpins almost every data-intensive operation. An unsorted 1 billion-record database query can be 30× slower than the same query on sorted data.</p>
+    </div>
+    <div class="edu-card glass">
+      <div class="edu-icon">🤖</div>
+      <h3>Applications in AI</h3>
+      <p>Neural network inference pipelines rely on sorted activation buckets for quantisation. Nearest-neighbour search (KNN) sorts distance arrays. Recommendation systems sort by predicted scores. Feature selection ranks importances. Attention mechanisms sort relevance weights in transformers.</p>
+    </div>
+    <div class="edu-card glass">
+      <div class="edu-icon">🗄️</div>
+      <h3>Applications in Databases</h3>
+      <p>B-tree and LSM-tree indices maintain sorted key order. ORDER BY, GROUP BY, and JOIN operations use external merge sort. Index scans exploit sorted page layouts. TimescaleDB's hypertable chunks exploit time-sorted data for 100× faster range queries.</p>
+    </div>
+    <div class="edu-card glass">
+      <div class="edu-icon">🔍</div>
+      <h3>Applications in Search Engines</h3>
+      <p>Inverted index postings are stored in docID-sorted order for efficient intersection. Ranking algorithms sort documents by relevance score. Crawl schedulers sort URLs by priority. PageRank iterations sort node scores to converge faster.</p>
+    </div>
+    <div class="edu-card glass">
+      <div class="edu-icon">📈</div>
+      <h3>Applications in Machine Learning</h3>
+      <p>Gradient boosting builds trees on sorted feature values. Decision tree splits scan sorted column values. FAISS vector search sorts distances. Curriculum learning sorts training examples by difficulty. Data augmentation pipelines sort by class frequency for stratified sampling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ SECTION 11 — EXPORT -->
+<section class="section" id="section-export">
+  <div class="section-header">
+    <span class="section-eyebrow">Take It With You</span>
+    <h2 class="section-title">Export Results</h2>
+  </div>
+  <div class="export-grid">
+    <div class="export-card glass" id="export-pdf">
+      <div class="export-icon">📄</div>
+      <h3>Performance Report</h3>
+      <p>Full analysis with charts, complexity tables, and recommendations.</p>
+      <button class="btn-primary" id="btn-export-pdf">Download PDF</button>
+    </div>
+    <div class="export-card glass" id="export-csv">
+      <div class="export-icon">📊</div>
+      <h3>Raw Data CSV</h3>
+      <p>Export all comparison, swap, and timing data for further analysis.</p>
+      <button class="btn-primary" id="btn-export-csv">Download CSV</button>
+    </div>
+    <div class="export-card glass" id="export-json">
+      <div class="export-icon">🗂️</div>
+      <h3>JSON Report</h3>
+      <p>Structured JSON with full benchmark results and algorithm metadata.</p>
+      <button class="btn-primary" id="btn-export-json">Download JSON</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ KEYBOARD SHORTCUTS MODAL -->
+<div class="modal-overlay" id="modal-shortcuts" style="display:none;">
+  <div class="modal glass">
+    <div class="modal-header">
+      <h3>Keyboard Shortcuts</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-row"><kbd>Space</kbd><span>Start / Pause visualisation</span></div>
+      <div class="shortcut-row"><kbd>R</kbd><span>Reset visualisation</span></div>
+      <div class="shortcut-row"><kbd>→</kbd><span>Step forward one frame</span></div>
+      <div class="shortcut-row"><kbd>G</kbd><span>Generate new dataset</span></div>
+      <div class="shortcut-row"><kbd>S</kbd><span>Toggle sound effects</span></div>
+      <div class="shortcut-row"><kbd>T</kbd><span>Toggle dark/light theme</span></div>
+      <div class="shortcut-row"><kbd>F</kbd><span>Toggle fullscreen</span></div>
+      <div class="shortcut-row"><kbd>?</kbd><span>Show/hide this panel</span></div>
+      <div class="shortcut-row"><kbd>Esc</kbd><span>Close modal</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-brand">{SAAS} Sorting Algorithm Analysis Studio</span>
+    <span class="footer-note">Built for education &amp; research · No data leaves your browser</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
